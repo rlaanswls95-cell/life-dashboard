@@ -183,6 +183,7 @@
   .pill.active{background:#E7F1EA;color:#4F7A5E}
   .pill.waiting{background:#FBF0D8;color:#9A7326}
   .pill.done{background:#EEE8F6;color:#6E5B92}
+  .pill.paused{background:#F1EBE4;color:#8A6E58}
   .card-sum{font-size:13px;color:#6E5443;margin:0;position:relative;z-index:1}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;position:relative;z-index:1}
   .chip{font-size:11.5px;background:#FBF3E7;border:1px solid #F0E0CB;border-radius:8px;padding:3px 8px;color:#7C5D47}
@@ -201,6 +202,8 @@
   .routine{display:flex;gap:10px;align-items:center;background:#FFFDF8;border:1px solid #EFE0CA;border-radius:14px;padding:11px 13px}
   .routine .time{font-size:12px;font-weight:700;color:#B0714F;background:#FBEEDD;border-radius:8px;padding:4px 8px;white-space:nowrap}
   .routine .txt{font-size:12.5px;color:#6E5443;line-height:1.4}
+  .routine.paused{opacity:.66;border-style:dashed;background:#FBF7F0}
+  .routine.paused .time{color:#8B7A6B;background:#F1EAE1}
 
   footer{margin-top:26px;text-align:center;color:#A98D77;font-size:12px;line-height:1.8}
   footer b{color:#8A6A52}
@@ -439,7 +442,7 @@ body{
     <div class="p-avatar round" aria-hidden="true">ㅋ</div>
     <div>
       <h1>코코의 라이프 보드</h1>
-      <p class="p-sub"><span id="todayFull">2026년 12월 2일 수요일</span> · <b id="routineCount">4</b>개 루틴 가동 중</p>
+      <p class="p-sub"><span id="todayFull">2026년 12월 3일 목요일</span> · <b id="routineCount">4</b>개 루틴 가동 중</p>
     </div>
     <div class="p-moon" aria-hidden="true">🌙</div>
   </header>
@@ -451,7 +454,7 @@ body{
           <span class="p-ico" aria-hidden="true">🤖</span>
           <span class="p-num">4<em>개</em></span>
           <span class="p-label">자동 루틴</span>
-          <span class="p-desc">매일 2 · 매주 1 · 단발 1</span>
+          <span class="p-desc">매일 2 · 매주 1 · 단발 1 · 르바디트 중지</span>
         </button>
         <button class="p-stat" data-scroll="timeline" style="--tint:linear-gradient(150deg,#FFF3EE,#FDE6DE)">
           <span class="p-ico" aria-hidden="true">⏰</span>
@@ -461,15 +464,15 @@ body{
         </button>
         <button class="p-stat" data-cat="design" style="--tint:linear-gradient(150deg,#FDF6E9,#FBEDD6)">
           <span class="p-ico" aria-hidden="true">⏳</span>
-          <span class="p-num">32<em>건</em></span>
-          <span class="p-label">심사·당첨 대기</span>
-          <span class="p-desc">미리캔버스 20 · 퀴즈 12</span>
+          <span class="p-num">20<em>건</em></span>
+          <span class="p-label">심사 대기</span>
+          <span class="p-desc">미리캔버스 20 · 제출 예정 3</span>
         </button>
         <button class="p-stat" data-cat="content" style="--tint:linear-gradient(150deg,#F2F8F4,#E8F2EC)">
           <span class="p-ico" aria-hidden="true">✨</span>
-          <span class="p-num">10<em>건+</em></span>
+          <span class="p-num">13<em>건+</em></span>
           <span class="p-label">콘텐츠·수익</span>
-          <span class="p-desc">스레드 10 · 토도리쀼 · 르바디트</span>
+          <span class="p-desc">스레드 13 · 카드뉴스 7탄 · 르바디트</span>
         </button>
       </section>
 
@@ -477,7 +480,7 @@ body{
         <span class="coco-face" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24"><path d="M6.4 7.6c-1.6-2.4-1-4.2.4-3.9 1.3.3 1.9 2 1.9 3.6" fill="#F5E3CB" stroke="#DFC6A6" stroke-width="1.2" stroke-linejoin="round"/><path d="M17.6 7.6c1.6-2.4 1-4.2-.4-3.9-1.3.3-1.9 2-1.9 3.6" fill="#F5E3CB" stroke="#DFC6A6" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 4.6c4.3 0 7 3.2 7 7.4s-3 6.6-7 6.6-7-2.4-7-6.6 2.7-7.4 7-7.4z" fill="#F5E3CB" stroke="#DFC6A6" stroke-width="1.2"/><path d="M8.8 11.4q1.1-1.3 2.2 0M13 11.4q1.1-1.3 2.2 0" fill="none" stroke="#6B4A38" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="7.9" cy="13.7" rx="1.4" ry=".9" fill="#F3B3A2" opacity=".7"/><ellipse cx="16.1" cy="13.7" rx="1.4" ry=".9" fill="#F3B3A2" opacity=".7"/><path d="M11 13.8q1 1 2 0" fill="none" stroke="#8B5E42" stroke-width="1.2" stroke-linecap="round"/></svg>
         </span>
-        <p class="hand"><b>오늘 10시</b> 부산시보 11월호 명단에서 응모한 이름과 맞는 분을 찾았어요. 마스킹이라 개별 문자로 확정하고, 부천 스마트 안전 퀴즈는 <b>17시</b>에 다시 볼게요!</p>
+        <p class="hand">어젯밤 <b>스레드 소통 5건</b> 잘 마쳤어요. 내일 <b>오전 10시</b> 미리캔버스 2차 결과 나오면 선물상자 3종부터 올리고, 르바디트 순위는 말씀하실 때까지 <b>쉬어둘게요</b>!</p>
       </div></div>
     </div>
 
@@ -546,11 +549,11 @@ body{
         <div class="p-memo" style="--x:19%;--y:13%">
           <div class="p-memo-top">오늘의 핵심 안건<i></i></div>
           <ul>
-            <li><b>오늘</b> 부산시보 명단 확인</li>
-            <li><b>17:00</b> 부천 재확인</li>
-            <li><b>20:00</b> 스레드 소통 재개</li>
+            <li><b>12/4 10:00</b> 미리캔버스 2차 결과</li>
+            <li><b>오늘 20:00</b> 스레드 소통 3~5건</li>
+            <li><b>보류</b> 르바디트 순위 중지</li>
           </ul>
-          <span class="p-memo-day">12/4 미리캔버스 2차도 대기 중</span>
+          <span class="p-memo-day">12/2 퀴즈 5건 응모 · 발표 확인은 중단</span>
         </div>
       </div>
     </section>
@@ -568,13 +571,14 @@ body{
     <div class="tools">
       <label class="search">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A6A52" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
-        <input id="search" type="search" placeholder="검색 · 미리캔버스, 쌀력고사…" aria-label="검색">
+        <input id="search" type="search" placeholder="검색 · 미리캔버스, 약제비…" aria-label="검색">
       </label>
       <div class="status-chips" role="group" aria-label="상태 필터">
         <button class="s-chip" data-status="all" aria-pressed="true">상태 전체</button>
         <button class="s-chip" data-status="active" aria-pressed="false">진행 중</button>
         <button class="s-chip" data-status="waiting" aria-pressed="false">대기 중</button>
         <button class="s-chip" data-status="done" aria-pressed="false">완료</button>
+        <button class="s-chip" data-status="paused" aria-pressed="false">일시 중지</button>
       </div>
     </div>
   </div>
@@ -624,36 +628,36 @@ const ITEMS = [
     accent:'#F0A98E', tint:'#FDEEE6',
     title:'미리캔버스 디자인허브',
     sub:'비공개 계정 · 프리미엄 요소 제출',
-    summary:'심사 대기 20건 · 제출 예정 2건 · 색연필 10종 재크롭 완료. 다음 확인은 12/4 10:05.',
-    chips:[['심사 대기','20/20'],['제출 예정','2건'],['재크롭','10건']],
-    next:'12/4(금) 10:05 심사 결과 확인',
+    summary:'심사 대기 20/20 · 제출 예정 3건. 12/4(금) 오전 10시 2차 결과 나오면 자리 나는 대로 선물상자 3종부터 승인 요청할게요.',
+    chips:[['심사 대기','20/20'],['제출 예정','3건'],['재크롭','10건']],
+    next:'12/4(금) 오전 10시 심사 결과 확인',
     details:[
-      '<b>심사 대기 20/20</b> — 방금 제출 완료: 겨울 사슴·트리 2건 + 실리본 8건 + 한국수어의 날 5건 + 1월 1일 새해 파스텔 스티커 5건',
-      '<b>제출 예정 2건</b> — 크리스마스 리스 · 눈사람 보정본',
+      '<b>심사 대기 20/20</b> — 겨울 사슴·트리 2건 + 실리본 8건 + 한국수어의 날 5건 + 1월 1일 새해 파스텔 스티커 5건',
+      '<b>제출 예정 3건</b> — 12/2 저녁 새로 만든 색연필 선물상자 3종 (정사각 코랄 · 원통 민트 · 세로 버터옐로우), 심사 자리가 비면 바로 승인 요청',
       '<b>재크롭 완료 10건</b> — 12/1 여백 사유로 반려된 색연필 요소 10종을 0px로 다시 잘라 대기 중 (downloads/miricanvas-elements-2-cropped/)',
-      '<b>다음 확인</b> — 12/4(금) 10:05, 심사 결과 나오는 대로 정리해서 알려드려요'
+      '<b>다음 확인</b> — 12/4(금) 오전 10시, 2차 결과 나오는 대로 정리해서 알려드려요'
     ],
-    facts:[['계정','비공개 계정'],['이번 주 제출','22건'],['반려 사유','여백 → 0px 재크롭']]
+    facts:[['계정','비공개 계정'],['대기+예정','23건'],['반려 사유','여백 → 0px 재크롭']]
   },
   {
     id:'threads', cats:['design','content'], status:'active', emoji:'🧵',
     accent:'#8FB8D6', tint:'#EDF4FA',
     title:'스레드 @salim_moment',
     sub:'생활꿀템 리뷰 · 쿠팡 파트너스',
-    summary:'누적 10건(기존 7 + 오늘 3). 주간 루틴은 화요일 09:00, 소통 루틴은 오늘 20:00부터 재개.',
-    chips:[['누적 게시','10건'],['오늘','3건'],['소통','20:00 재개']],
-    next:'오늘 20:00 소통 루틴 재개 (하루 3~5건)',
+    summary:'누적 13건(기존 10 + 어제 3). 어제 20:00 소통 5건 마쳤고, 오늘부터 매일 20:00 3~5건 이어가요.',
+    chips:[['누적 게시','13건'],['어제','3건'],['소통','5건 완료']],
+    next:'오늘 20:00 소통 루틴 (3~5건)',
     details:[
-      '<b>오늘 올린 3건</b> — 닥터피엘 세면대용+리필필터 / 닥터피엘 필터 샤워기 세트 / 버블업 초고농축 캡슐세탁세제',
+      '<b>어제(12/2) 올린 내돈내산 3건</b> — 김동완공식 제주돼지 돈까스 10팩 / 곰곰 흰다리 새우 1kg / foodi 크러쉬드 레드페퍼 100g. 답글 쿠팡 링크 미리보기 카드까지 3건 다 정상 확인',
+      '<b>소통 루틴(스하리·반하리)</b> — 12/2 20:00 재개해서 알림 반하리 1건 + 신규 4건 = 5건 완료. 매일 20:00에 3~5건씩 안전 속도로 이어가요',
       '<b>주간 루틴</b> — 매주 화요일 09:00, 그 주 인기 생활꿀템을 정리해 올려요',
-      '<b>소통 루틴(스하리·반하리)</b> — 12/1 Meta 신원 확인 해제 완료. 12/2 저녁 <b>20:00부터 하루 3~5건</b> 안전 속도로 재개 예정',
-      '<b>계정 상태</b> — 로그인·게시 모두 정상, 링크 미리보기 카드까지 확인 완료'
+      '<b>계정 상태</b> — 로그인·게시 모두 정상'
     ],
-    facts:[['핸들','@salim_moment'],['주간 루틴','화 09:00'],['소통 속도','오늘 20:00 · 3~5건/일']],
+    facts:[['핸들','@salim_moment'],['누적','13건'],['소통','매일 20:00 · 3~5건']],
     links:[
-      ['닥터피엘 세면대용 + 리필필터','https://www.threads.com/@salim_moment/post/DgaRZeWExkV'],
-      ['닥터피엘 필터 샤워기 세트','https://www.threads.com/@salim_moment/post/DgaRpJlkwZf'],
-      ['버블업 초고농축 캡슐세탁세제','https://www.threads.com/@salim_moment/post/DgaR21oE0lf']
+      ['김동완공식 제주돼지 돈까스 10팩','https://www.threads.com/@salim_moment/post/Dgb4aMuE1wt'],
+      ['곰곰 흰다리 새우 1kg (50/70)','https://www.threads.com/@salim_moment/post/Dgb4oaTkyPA'],
+      ['foodi 크러쉬드 레드페퍼 100g','https://www.threads.com/@salim_moment/post/Dgb42Dvk0X3']
     ]
   },
   {
@@ -661,55 +665,48 @@ const ITEMS = [
     accent:'#E79AA8', tint:'#FDEDF0',
     title:'토도리쀼의 임신일기',
     sub:'인스타 카드뉴스 · 릴스 · 슬라이드',
-    summary:'카드뉴스 1~4탄 완료. 난자채취 51개·성숙난자 16개 슬라이드 2장과 손글씨 릴스 v2까지 만들어 뒀어요.',
-    chips:[['카드뉴스','4탄'],['슬라이드','2장'],['릴스','v2']],
-    next:'5탄 기획 대기 중 · 소재만 주시면 바로 제작',
+    summary:'카드뉴스 4~7탄 완성 — 영양제(3:4 리메이크) · 산전검사 지원금 · 난임시술비 지원 · 인공수정 약제비 청구.',
+    chips:[['카드뉴스','4~7탄'],['최신','약제비'],['포맷','3:4 세로']],
+    next:'8탄 주제 정해지면 바로 제작 (인스타 업로드는 직접)',
     details:[
-      '<b>카드뉴스 1~4탄</b> — 4탄은 시험관 공감 10장으로 완성',
-      '<b>난자채취 기록</b> — 난자 51개·성숙난자 16개 인스타 슬라이드 사진 2장 (01-photo-v2, 02-photo-v3)',
-      '<b>손글씨 릴스 v2</b> — ‘그리운 체리한스푼’ 손글씨 폰트로 마무리',
-      '<b>본죽 인스타 감성 보정본</b> — bonjuk-ending-insta-v2.jpg 완료',
-      '<b>레퍼런스 학습</b> — 릴스 폰트·자막 위치 레퍼런스 10종 + 2종 학습 완료'
+      '<b>4탄 임신 준비 영양제</b> — 3:4 배경으로 리메이크 완료',
+      '<b>5탄 산전검사 지원금</b> — e보건소 임신 사전건강관리 지원사업, 10장',
+      '<b>6탄 난임시술비 지원</b> — 대상·횟수·금액·신청 순서까지 10장',
+      '<b>7탄 인공수정 약제비 청구</b> — 3:4 세로형으로 다시 만들고 ‘몇 탄’ 표기는 뺐어요',
+      '<b>보관</b> — downloads/todori-cardnews-part5~8/ 에 캡션·해시태그까지 분리해 뒀어요'
     ],
-    facts:[['톤','순백 미니멀 · 너무 유치하지 않게'],['포맷','카드뉴스 10장 세트'],['보관','downloads/ 폴더']]
+    facts:[['톤','순백 미니멀 · 너무 유치하지 않게'],['포맷','10장 세트'],['최신','7탄 · 약제비 청구']]
   },
   {
-    id:'levadit', cats:['design'], status:'active', emoji:'🐢',
+    id:'levadit', cats:['design'], status:'paused', emoji:'🐢',
     accent:'#8FBF9F', tint:'#EDF6F0',
     title:'스마트스토어 르바디트',
     sub:'LEVADIT · 키워드 ‘거북이키링’ 순위',
-    summary:'12/1 오가닉 156위 첫 포착. 12/2 09:20 확인은 목록 정지로 41위 이후를 못 봤어요.',
-    chips:[['키워드','거북이키링'],['최고','156위'],['오늘','확인 불가']],
-    next:'내일 09:00 다시 확인 (목록 갱신부터)',
+    summary:'12/3 요청으로 순위 확인 자동화를 잠시 멈췄어요. 말씀 주시면 다시 켤게요. 마지막 기록은 12/1 156위.',
+    chips:[['자동 확인','일시 중지'],['최고','156위'],['마지막 확인','12/2']],
+    next:'다시 확인하고 싶으실 때 말씀해 주세요',
     details:[
-      '<b>12/1 기록</b> — 처음으로 오가닉 <b>156위</b>(4페이지) 포착. ‘행운 거북이 키링 6종 에어팟 가방고리’(3,200원)',
-      '<b>12/2 09:20 확인</b> — 1~40위 미노출은 어제와 같고, 2페이지 목록이 멈춰 41위 이후는 확인 불가. 올랐는지 내렸는지는 단정하지 않았어요',
-      '<b>자동 루틴</b> — 매일 09:00 네이버 쇼핑 ‘거북이키링’ 순위를 확인해서 알려드려요',
-      '<b>다음 할 일</b> — 목록이 정상 갱신되면 41위 이후부터 다시 훑고, 3페이지에 들어오면 상품명·썸네일 A/B 후보를 정리할게요'
+      '<b>일시 중지</b> — 12/3 아침 “내가 말 있을 때까지 중단” 요청으로 매일 09:00 순위 확인을 멈췄어요',
+      '<b>마지막 기록</b> — 12/1 오가닉 <b>156위</b>(4페이지). 12/2 09:20은 목록이 멈춰 41위 이후를 확인하지 못했어요',
+      '<b>재개</b> — 말씀 주시면 그다음 날 09:00부터 다시 확인해서 알려드려요'
     ],
-    facts:[['스토어','르바디트 (LEVADIT)'],['최고 기록','156위 / 4p'],['오늘','확인 불가 (목록 정지)']]
+    facts:[['스토어','르바디트 (LEVADIT)'],['최고 기록','156위 / 4p'],['상태','일시 중지']]
   },
   {
-    id:'quiz', cats:['quiz'], status:'waiting', emoji:'🎁',
+    id:'quiz', cats:['quiz'], status:'done', emoji:'🎁',
     accent:'#E7BE6C', tint:'#FCF3DF',
     title:'공공기관 퀴즈 · 상품권',
-    sub:'응모는 끝, 이제 발표를 기다려요',
-    summary:'오늘 신규 4건 응모 완료. 부산시보는 명단 확인(문자 대기) · 부천은 17:00 재확인, 12/31 국민연금 발표까지 12개 일정.',
-    chips:[['대기 일정','12개'],['오늘','2건'],['신규 응모','4건']],
-    next:'오늘 17:00 부천시 스마트 안전 퀴즈 재확인',
+    sub:'응모는 끝, 이제 당첨 문자만 기다려요',
+    summary:'12/2 응모 5건(국회예산정책처 2 · 국민연금 2 · 부산시보 1)으로 마무리. 발표 명단 확인은 이제 안 해요.',
+    chips:[['12/2 응모','5건'],['발표 확인','중단'],['당첨','문자 수신']],
+    next:'새 퀴즈가 보이면 응모까지만 챙길게요',
     details:[
-      '<b>오늘(12/2) 신규 응모 4건</b> — 국회예산정책처 12월 재정퀴즈 2건(정답 ③, 모바일 커피쿠폰) + 국민연금공단 2026 하반기호 초성 퀴즈 2건(12/25 마감 · 12/31 발표 · 커피 15명)',
-      '<b>부산시보 11월호 다른그림 찾기</b> — 12/1 발표 명단 30명 중 응모한 이름과 일치하는 표기 1명 확인. 마스킹 명단이라 개별 문자로 최종 확인',
-      '<b>부천시 스마트 안전 퀴즈</b> — 10시 기준 아직 미게시. 17:00에 다시 확인할게요',
-      '<b>12/4(금)</b> — 괴산군 3차(문자 발표), SGIS, 부산 마음건강 2건, 성평등가족부 알바 퀴즈, 부산 시민열린마루(마감)',
-      '<b>12/7(월)</b> — 한국전력 전력퀴즈 발표',
-      '<b>12/9(수) 이후</b> — 부산여성가족과 · 평생교육진흥원 퀴즈',
-      '<b>12/12(토) 마감</b> — 청정하남 12월 독자퀴즈 2건',
-      '<b>12/17(목)</b> — 2026 쌀력고사 2건 (1,000명 추첨)',
-      '<b>12/18(금)</b> — 경기도뉴스포털 만족도 조사 2건',
-      '<b>12/31(목)</b> — 국민연금공단 초성 퀴즈 발표 (커피 15명)'
+      '<b>12/2 응모 5건</b> — 국회예산정책처 12월 재정퀴즈 2건(정답 ③) + 국민연금공단 2026 하반기호 초성 퀴즈 2건(정답 치매안심재산관리서비스) + 부산시보 12월호 숨은그림 찾기 1건',
+      '<b>발표 확인 중단</b> — 12/2부터 당첨자 명단 대조·재확인은 하지 않기로 했어요. 당첨되면 문자로 오니 문자 받으면 알려주세요',
+      '<b>응모 이력</b> — 11/24부터 지금까지 30건 넘게 응모했어요',
+      '<b>다음</b> — 새 이벤트 찾으면 응모 완료까지만 챙기고, 발표 확인 일정은 잡지 않아요'
     ],
-    facts:[['응모 방식','코코가 대신 제출'],['당첨 시','문자·공지 확인 후 알림'],['오늘 신규','4건 (두 번호로)']]
+    facts:[['응모 방식','코코가 대신 제출'],['당첨 시','문자 수신'],['현재','응모 완료 · 확인 중단']]
   },
   {
     id:'review', cats:['content'], status:'done', emoji:'✍️',
@@ -732,41 +729,32 @@ const ITEMS = [
     accent:'#B98F6B', tint:'#F8EEE1',
     title:'자동 루틴 & 부산 브리핑',
     sub:'매일 돌아가는 것들',
-    summary:'06:42 부산 날씨·일정 브리핑, 09:00 르바디트 순위, 화 09:00 꿀템 정리까지 자동으로 돌아요.',
-    chips:[['매일','06:42'],['매일','09:00'],['매주 화','09:00']],
-    next:'내일 06:42 부산 아침 브리핑',
+    summary:'06:42 부산 브리핑, 20:00 스레드 소통, 화 09:00 꿀템 정리까지 자동으로 돌아요. 르바디트 순위는 잠시 멈춤.',
+    chips:[['매일','06:42'],['매일','20:00'],['매주 화','09:00']],
+    next:'오늘 20:00 스레드 소통 (3~5건)',
     details:[
       '<b>매일 06:42</b> — 부산 날씨와 그날 일정 브리핑 (요청대로 부산 기준)',
-      '<b>매일 09:00</b> — 르바디트 ‘거북이키링’ 순위 확인',
+      '<b>매일 20:00</b> — 스레드 소통 3~5건 (알림 반하리 포함)',
       '<b>매주 화 09:00</b> — 스레드 인기 생활꿀템 정리',
-      '<b>단발 확인</b> — 12/2 부천 17:00 재확인 · 스레드 소통 20:00 재개, 12/4 미리캔버스 2차 심사'
+      '<b>12/4(금) 10:00</b> — 미리캔버스 2차 심사 결과 확인, 자리 나면 선물상자 3종 승인 요청',
+      '<b>일시 중지</b> — 르바디트 ‘거북이키링’ 순위 확인은 12/3부터 멈춰 있어요'
     ],
-    facts:[['브리핑','부산 기준'],['알림','아침 한 번에 정리'],['단발','12/2 · 12/4']]
+    facts:[['브리핑','부산 기준'],['알림','아침 한 번에 정리'],['일시 중지','르바디트 순위']]
   }
 ];
 
 const SCHEDULE = [
-  {date:'2026-12-02', time:'10:00', cat:'quiz', title:'부산시보 11월호 명단 확인 (문자 대기)', tag:'부산'},
-  {date:'2026-12-02', time:'17:00', cat:'quiz', title:'부천시 스마트 안전 퀴즈 재확인', tag:'부천'},
-  {date:'2026-12-02', time:'20:00', cat:'content', title:'스레드 소통 루틴 재개 (3~5건/일)', tag:'스레드'},
-  {date:'2026-12-04', time:'10:05', cat:'design', title:'미리캔버스 2차 심사 결과 확인 (20건)', tag:'디자인'},
-  {date:'2026-12-04', cat:'quiz', title:'괴산군 3차 결과 (문자 발표)', tag:'괴산'},
-  {date:'2026-12-04', cat:'quiz', title:'SGIS 퀴즈 · 부산 마음건강 2건', tag:'부산'},
-  {date:'2026-12-04', cat:'quiz', title:'성평등가족부 알바 퀴즈 · 부산 시민열린마루 마감', tag:'마감'},
-  {date:'2026-12-07', cat:'quiz', title:'한국전력 전력퀴즈 발표', tag:'한전'},
-  {date:'2026-12-09', cat:'quiz', title:'부산여성가족과 · 평생교육진흥원 퀴즈', tag:'부산'},
-  {date:'2026-12-12', time:'23:59', cat:'quiz', title:'청정하남 12월 독자퀴즈 2건 마감', tag:'마감'},
-  {date:'2026-12-17', cat:'quiz', title:'2026 쌀력고사 2건 추첨 (1,000명)', tag:'추첨'},
-  {date:'2026-12-18', cat:'quiz', title:'경기도뉴스포털 만족도 조사 2건', tag:'경기'},
-  {date:'2026-12-25', cat:'quiz', title:'국민연금공단 초성 퀴즈 마감 (응모 완료)', tag:'마감'},
-  {date:'2026-12-31', cat:'quiz', title:'국민연금공단 초성 퀴즈 발표 (커피 15명)', tag:'국민연금'}
+  {date:'2026-12-03', time:'20:00', cat:'content', title:'스레드 소통 루틴 (3~5건)', tag:'스레드'},
+  {date:'2026-12-04', time:'10:00', cat:'design', title:'미리캔버스 2차 심사 결과 확인 (대기 20건)', tag:'디자인'},
+  {date:'2026-12-04', cat:'design', title:'자리 나면 선물상자 3종 승인 요청', tag:'미리캔버스'}
 ];
 
 const ROUTINES = [
   ['매일 06:42','부산 날씨 · 오늘 일정 브리핑'],
-  ['매일 09:00','르바디트 ‘거북이키링’ 순위 확인'],
+  ['매일 20:00','스레드 소통 (3~5건)'],
   ['매주 화 09:00','스레드 인기 생활꿀템 정리'],
-  ['12/2 · 12/4','부천 재확인 · 스레드 재개 / 미리캔버스 2차']
+  ['12/4 10:00','미리캔버스 2차 심사 결과 확인'],
+  ['매일 09:00','르바디트 ‘거북이키링’ 순위 확인 — 일시 중지', true]
 ];
 
 /* ---------------------------------------------------------------- helpers */
@@ -789,12 +777,12 @@ function dday(iso){
 (function(){
   const t = today;
   $('#todayFull').textContent = `${t.getFullYear()}년 ${t.getMonth()+1}월 ${t.getDate()}일 ${WD[t.getDay()]}요일`;
-  $('#routineCount').textContent = ROUTINES.length;
+  $('#routineCount').textContent = ROUTINES.filter(r=>!r[2]).length;
 })();
 
 /* ---------------------------------------------------------------- routines */
-$('#routines').innerHTML = ROUTINES.map(([time, txt]) =>
-  `<div class="routine"><span class="time">${time}</span><span class="txt">${txt}</span></div>`).join('');
+$('#routines').innerHTML = ROUTINES.map(([time, txt, paused]) =>
+  `<div class="routine${paused?' paused':''}"><span class="time">${time}</span><span class="txt">${txt}</span></div>`).join('');
 
 /* ---------------------------------------------------------------- cards */
 const grid = $('#grid');
@@ -807,7 +795,7 @@ grid.innerHTML = ITEMS.map(it => `
         <h3>${it.title}</h3>
         <div class="sub">${it.sub}</div>
       </div>
-      <span class="pill ${it.status}">${it.status==='active'?'진행 중':it.status==='waiting'?'대기 중':'완료'}</span>
+      <span class="pill ${it.status}">${it.status==='active'?'진행 중':it.status==='waiting'?'대기 중':it.status==='paused'?'일시 중지':'완료'}</span>
     </div>
     <p class="card-sum">${it.summary}</p>
     <div class="chips">${it.chips.map(([k,v])=>`<span class="chip">${k} <b>${v}</b></span>`).join('')}</div>
